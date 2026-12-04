@@ -2,7 +2,7 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/).
 
-## 0.1.0 - unreleased
+## 0.1.0 - 2026-12-04
 
 - Read-only client for the EXOS local web API (login, session reuse, CSRF, error codes, certificate pinning).
 - Config flow with certificate fingerprint confirmation, reauth, reconfigure and options.
