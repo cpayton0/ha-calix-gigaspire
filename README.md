@@ -1,5 +1,7 @@
 # Calix GigaSpire for Home Assistant (unofficial)
 
+[![CI](https://github.com/cpayton0/ha-calix-gigaspire/actions/workflows/ci.yml/badge.svg)](https://github.com/cpayton0/ha-calix-gigaspire/actions/workflows/ci.yml)
+
 A local, read-only Home Assistant integration for Calix GigaSpire gateways running EXOS,
 such as the GigaSpire BLAST u6txg (GS5229XG) supplied by T-Mobile Fiber and other ISPs.
 
@@ -30,8 +32,9 @@ See [docs/compatibility.md](docs/compatibility.md). Tested: GS5229XG with GM1028
 
 Requires Home Assistant 2026.12 or newer.
 
-**Marketplace / HACS (custom repository):** add this repository as a custom integration
-repository, install **Calix GigaSpire**, and restart Home Assistant.
+**Marketplace / HACS (custom repository):** open Marketplace (HACS) → ⋮ → *Custom repositories*,
+add `https://github.com/cpayton0/ha-calix-gigaspire` with type **Integration**, install
+**Calix GigaSpire**, and restart Home Assistant.
 
 **Manual:** copy `custom_components/calix_gigaspire` into your Home Assistant
 `config/custom_components/` folder and restart.
