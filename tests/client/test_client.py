@@ -35,7 +35,7 @@ async def session():
         yield s
 
 
-def make_client(session, gateway, password=None):
+def make_client(session, gateway, password=None, cpu_sample_seconds=0):
     return CalixClient(
         session,
         gateway.server.host,
@@ -43,6 +43,7 @@ def make_client(session, gateway, password=None):
         password or gateway.password,
         scheme="http",
         port=gateway.server.port,
+        cpu_sample_seconds=cpu_sample_seconds,
     )
 
 
@@ -256,3 +257,28 @@ async def test_non_read_operations_are_refused(gateway, session, cmd, params):
     with pytest.raises(ValueError):
         await client.call(cmd, params)
     assert gateway.calls == [] and gateway.logins == 0
+
+
+async def test_cpu_uses_second_reading(gateway, session):
+    import json
+
+    from tests.fixtures_util import load_json
+
+    def body(avg: str) -> str:
+        data = load_json("status_system")
+        for row in data["cpu_info"]:
+            row["CPU Used"] = avg if row["name"] == "avg" else "1.00%"
+        return json.dumps(data)
+
+    # First reading: the gateway's fixed snapshot; second: a live value.
+    gateway.sequences["status_system.cmd"] = [body("8.43%"), body("21.50%")]
+    client = make_client(session, gateway, cpu_sample_seconds=0.05)
+    data = await client.get_all()
+    assert data.system.cpu_percent == 21.5
+    assert [c for c in gateway.calls if c.startswith("status_system.cmd")] == ["status_system.cmd:None"] * 2
+
+
+async def test_cpu_sampling_can_be_disabled(gateway, session):
+    client = make_client(session, gateway, cpu_sample_seconds=0)
+    await client.get_all()
+    assert sum(c.startswith("status_system.cmd") for c in gateway.calls) == 1

@@ -65,10 +65,13 @@ Status: **V** = verified read on the GS5229XG/EXOS 26.1, **D** = present in the 
 | `visual_home_hidra.cmd` | `hidra_type=client/home_happiness/...`, time range | D | Historical client link status, Wi-Fi "happiness", channel stats | Beta → Wi-Fi Analytics |
 | `apps.cmd`, `application.cmd` (`list`), `status_gps.cmd`, `lldp.cmd` (`getstatus`), `qos.cmd` (`readall`), `tr369.cmd` (`read_all`), `getmcstats.cmd`, `firewallLog.cmd`, `webactivitylog.cmd`, `utilities_systemlog.cgi` | various | D | | various |
 
-CPU note (open question): calls a few seconds apart return changing per-core values, but at
-the integration's 60 s interval the gateway returned the same `avg` (8.43%) on every poll and
-on first calls hours apart, which looks like an average since boot. The integration therefore
-does not yet report live CPU load reliably. Needs a timing test (spacing between calls). Memory is in KB; the UI computes used
+CPU note (timing test on EXOS 26.1, 2026-12-04): `cpu_info` is computed over the interval since
+the previous status call. Calls 1-15 s apart return live values; two calls 0.1 s apart return
+noise (for example 37%). At irregular moments, including the first call of a session and some
+calls after 20-90 s gaps, the gateway instead returns a fixed snapshot (`avg` 8.43% with the
+same per-core values) that did not change for 10 hours. It is not a usable average. The client
+therefore reads twice, 2 s apart, and reports the second reading.
+Memory is in KB; the UI computes used
 memory as Used - Shared - Buffers - Cached.
 
 ## State-changing endpoints (not used, not called)

@@ -16,8 +16,5 @@ Phases follow verified capability, not the original wish list.
 
 ## Known issues
 
-- **CPU usage** at a 60 s poll interval appears to be an average since boot (constant 8.43% on
-  GS5229XG/EXOS 26.1). Investigate how the gateway computes it (call spacing) and either sample
-  correctly or rename/disable the sensor.
 - **CI** does not run on the private GitHub repository (no runner is assigned). Run the checks
   locally (docs/development/testing.md) until the repository is public.

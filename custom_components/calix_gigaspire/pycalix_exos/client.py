@@ -115,6 +115,7 @@ class CalixClient:
         fingerprint: str | None = None,
         verify_ssl: bool = False,
         timeout: float = 20,
+        cpu_sample_seconds: float = 2.0,
         scheme: str = "https",
         port: int | None = None,
     ) -> None:
@@ -133,6 +134,7 @@ class CalixClient:
             else True
         )
         self._timeout = aiohttp.ClientTimeout(total=timeout)
+        self._cpu_sample_seconds = cpu_sample_seconds
         # Consumer hardware: one request at a time.
         self._lock = asyncio.Lock()
         self._cookies: dict[str, str] = {}
@@ -281,6 +283,21 @@ class CalixClient:
                     raise CalixResponseError(f"{cmd}: response is not JSON") from err
         raise AssertionError("unreachable")
 
+    async def get_system_sampled(self) -> SystemInfo:
+        """System info with a live CPU reading.
+
+        EXOS computes CPU usage over the interval since the previous status call, but
+        sometimes answers with a fixed snapshot instead (observed on EXOS 26.1, see
+        docs/research/local-api.md). Reading twice a short interval apart gives a live
+        value; the second reading is returned. Set ``cpu_sample_seconds=0`` to read once.
+        """
+        if self._cpu_sample_seconds <= 0:
+            return await self.get_system()
+        await self.call("status_system.cmd", {}, as_json=True)
+        # Sleep outside the request lock so other reads are not blocked.
+        await asyncio.sleep(self._cpu_sample_seconds)
+        return await self.get_system()
+
     async def get_system(self) -> SystemInfo:
         return SystemInfo.from_api(await self.call("status_system.cmd", {}, as_json=True))
 
@@ -319,7 +336,7 @@ class CalixClient:
         return data if isinstance(data, dict) else {}
 
     async def get_all(self, *, mesh_full: bool = True) -> GatewayData:
-        system = await self.get_system()
+        system = await self.get_system_sampled()
         wan = await self.get_wan()
         clients = await self.get_clients()
         try:

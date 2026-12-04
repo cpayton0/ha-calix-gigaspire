@@ -42,6 +42,7 @@ class FakeGateway:
     logins: int = 0
     calls: list[str] = field(default_factory=list)
     overrides: dict[str, str] = field(default_factory=dict)  # cmd -> raw body
+    sequences: dict[str, list[str]] = field(default_factory=dict)  # cmd -> bodies served in order
 
     def expire_sessions(self) -> None:
         self.sessions.clear()
@@ -116,6 +117,8 @@ class FakeGateway:
             body = dict(await request.post())
         action = body.get("action") if isinstance(body, dict) else None
         self.calls.append(f"{cmd}:{action}")
+        if self.sequences.get(cmd):
+            return web.Response(text=self.sequences[cmd].pop(0))
         if cmd in self.overrides:
             return web.Response(text=self.overrides[cmd])
         name = ROUTES.get((cmd, action)) or ROUTES.get((cmd, None))
