@@ -15,7 +15,7 @@
       },
       "confirm_certificate": {
         "title": "Trust the gateway certificate",
-        "description": "The gateway at {host} uses a self-signed certificate. Its SHA-256 fingerprint is:\n\n`{fingerprint}`\n\nIf this matches the certificate your browser shows for the gateway, submit to trust it. Home Assistant will refuse to connect if the certificate changes later."
+        "description": "The gateway at {host} uses a self-signed certificate. Its SHA-256 fingerprint is:\n\n`{fingerprint}`\n\nSubmit to trust it. Home Assistant will refuse to connect if the certificate changes later.\n\nOptional: compare this with the SHA-256 fingerprint your browser shows for the gateway's web page (lock or warning icon → certificate details)."
       },
       "reauth_confirm": {
         "title": "Re-enter gateway credentials",
