@@ -43,8 +43,13 @@ add `https://github.com/cpayton0/ha-calix-gigaspire` with type **Integration**, 
 
 1. Settings → Devices & services → Add integration → **Calix GigaSpire**.
 2. Enter the gateway address and the username and password of its local web page.
-3. Compare the certificate fingerprint shown with the one your browser shows for the
-   gateway, then confirm. Home Assistant will refuse to connect if the certificate changes.
+3. Confirm the gateway's certificate. Every Calix gateway creates its own self-signed
+   certificate, so the fingerprint shown is unique to *your* gateway. To check it, open the
+   gateway's web page in a browser, click the warning/lock icon next to the address →
+   certificate details, and compare the **SHA-256 fingerprint**. Comparing is optional but
+   proves Home Assistant is talking to your gateway. After you confirm, the certificate is
+   pinned: if it ever changes (gateway replaced or factory reset), the integration stops
+   connecting until you trust the new one with **Reconfigure**.
 
 Options: polling interval (default 60 s) and client tracking (off by default).
 
