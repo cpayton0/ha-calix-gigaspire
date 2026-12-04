@@ -12,6 +12,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import CONF_TRACK_CLIENTS, DEFAULT_TRACK_CLIENTS
 from .coordinator import CalixConfigEntry, CalixCoordinator
+from .entity import gateway_id
 from .pycalix_exos.models import Client
 
 PARALLEL_UPDATES = 0
@@ -63,6 +64,11 @@ class CalixClientTracker(CoordinatorEntity[CalixCoordinator], ScannerEntity):
     @property
     def mac_address(self) -> str:
         return self._mac
+
+    @property
+    def unique_id(self) -> str:
+        # Scoped to the gateway so a client seen by two gateways gets two trackers.
+        return f"{gateway_id(self.coordinator)}_{self._mac}"
 
     @property
     def is_connected(self) -> bool:

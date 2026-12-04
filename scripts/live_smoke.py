@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import os
 import sys
 import time
@@ -18,8 +19,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "custom_components" / "calix_gigaspire"))
 
-import aiohttp  # noqa: E402
-from pycalix_exos import CalixClient, CalixError, fetch_certificate_fingerprint  # noqa: E402
+import aiohttp
+
+from pycalix_exos import CalixClient, CalixError, fetch_certificate_fingerprint
 
 
 async def main() -> int:
@@ -46,19 +48,21 @@ async def main() -> int:
             print("FAILED:", type(err).__name__, err)
             return 1
         finally:
-            try:
+            with contextlib.suppress(CalixError):
                 await client.logout()
-            except CalixError:
-                pass
     elapsed = time.monotonic() - start
     s, w = data.system, data.wan
     print(f"model={s.model} firmware={s.firmware} role={s.role} uptime_s={s.uptime_seconds}")
     print(f"cpu={s.cpu_percent}% mem={s.memory_used_percent}%")
-    print(f"wan_up={w.wan_up} ipv4_up={w.ipv4_up} ipv6_up={w.ipv6_up} rate={w.downstream_rate_mbps}/{w.upstream_rate_mbps}")
+    print(f"wan_up={w.wan_up} ipv4_up={w.ipv4_up} ipv6_up={w.ipv6_up}")
+    print(f"rate_mbps={w.downstream_rate_mbps}/{w.upstream_rate_mbps}")
     print(f"clients={len(data.clients)} active={sum(c.active for c in data.clients)}")
     if data.mesh:
         for n in data.mesh.nodes:
-            print(f"mesh {n.role} model={n.model} fw={n.firmware} backhaul={n.backhaul} rssi={n.backhaul_rssi_dbm} clients={len(n.client_macs)}")
+            print(
+                f"mesh {n.role} model={n.model} fw={n.firmware} backhaul={n.backhaul} "
+                f"rssi={n.backhaul_rssi_dbm} clients={len(n.client_macs)}"
+            )
     print(f"wifi_networks={len(data.wifi)} ethernet_ports={len(data.ethernet)} bands={caps.wifi_bands}")
     print(f"elapsed={elapsed:.2f}s")
     return 0

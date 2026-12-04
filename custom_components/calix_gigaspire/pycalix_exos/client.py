@@ -40,6 +40,27 @@ _ERROR_RE = re.compile(r"#ERROR_\d+")
 _FORM = "application/x-www-form-urlencoded;charset=utf-8;"
 NOT_SUPPORTED = "#ERROR_019"
 
+# The only gateway operations this client performs: (endpoint, action). Everything here is a
+# read. ``None`` means the request has no action field.
+READ_OPERATIONS: frozenset[tuple[str, str | None]] = frozenset(
+    {
+        ("status_system.cmd", None),
+        ("status_connection.cmd", "getStatus"),
+        ("internet_status.cmd", "getStatus"),
+        ("device_table.cmd", "get"),
+        ("wlinfo.cmd", "get_status"),
+        ("wlinfo.cmd", "get_radio_setup"),
+        ("status_lanstatus_ipv6.cmd", None),
+        ("board_capabilities.cmd", None),
+        ("test_emesh.cmd", "read_light"),
+        ("test_emesh.cmd", "read_full"),
+        ("emesh_status.cmd", "read_light"),
+        ("emesh_status.cmd", "read_full"),
+        ("cgi_parameter_value.cmd", "get"),
+        ("quickstart.cmd", "get_wan_status"),
+    }
+)
+
 
 def normalize_fingerprint(fp: str) -> bytes:
     """Turn ``AA:BB:...`` or plain hex SHA-256 fingerprints into bytes."""
@@ -116,6 +137,9 @@ class CalixClient:
         self._lock = asyncio.Lock()
         self._cookies: dict[str, str] = {}
         self._logged_in = False
+        # Set when the gateway rejects the credentials. Reads then fail fast without contacting
+        # the gateway, so queued or repeated polls cannot add failures toward a lockout.
+        self._auth_error: CalixAuthError | None = None
 
     # ------------------------------------------------------------------ transport
     async def _post(
@@ -130,7 +154,12 @@ class CalixClient:
                 cookies=self._cookies,
                 ssl=self._ssl,
                 timeout=self._timeout,
+                # Never follow redirects: a redirect could move a credential-bearing request
+                # off the pinned HTTPS origin.
+                allow_redirects=False,
             ) as resp:
+                if 300 <= resp.status < 400:
+                    raise CalixResponseError(f"{path}: unexpected redirect (HTTP {resp.status})")
                 text = await resp.text(errors="replace")
                 for name, morsel in resp.cookies.items():
                     self._cookies[name] = morsel.value
@@ -147,8 +176,12 @@ class CalixClient:
 
     # ------------------------------------------------------------------ auth
     async def login(self) -> None:
-        """Log in once. Never retries on failure (the gateway locks out after a few failures)."""
+        """Log in explicitly, also after an earlier rejection.
+
+        Never retries on failure (the gateway locks accounts after a few failures).
+        """
         async with self._lock:
+            self._auth_error = None
             await self._login_locked()
 
     async def _login_locked(self) -> None:
@@ -167,14 +200,21 @@ class CalixClient:
         if status == 200 and "Authorization" in self._cookies:
             self._logged_in = True
             return
-        self._raise_login_error(text)
+        try:
+            self._raise_login_error(text)
+        except CalixAuthError as err:
+            self._auth_error = err
+            raise
 
     @staticmethod
     def _raise_login_error(text: str) -> None:
+        """Map any rejected login to an auth error (never to a retryable error)."""
         try:
             res = json.loads(text)
         except ValueError:
             raise CalixAuthError("login rejected") from None
+        if not isinstance(res, dict):
+            raise CalixAuthError("login rejected")
         code = str(res.get("status"))
         if code == "1":
             raise CalixAuthError(
@@ -202,9 +242,14 @@ class CalixClient:
 
     # ------------------------------------------------------------------ API calls
     async def call(self, cmd: str, params: dict[str, Any] | None = None, *, as_json: bool = False) -> Any:
-        """POST a read call. Re-logs in once if the session has expired."""
+        """POST an allowlisted read call. Re-logs in once if the session has expired."""
+        action = (params or {}).get("action")
+        if (cmd, action) not in READ_OPERATIONS:
+            raise ValueError(f"{cmd} action={action!r} is not an allowed read operation")
         async with self._lock:
             for attempt in (1, 2):
+                if self._auth_error is not None:
+                    raise self._auth_error
                 if not self._logged_in:
                     await self._login_locked()
                 headers = {"Content-Type": "application/json" if as_json else _FORM, **self._csrf_header()}

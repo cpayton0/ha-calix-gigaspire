@@ -6,5 +6,5 @@
 - Never commit credentials, cookies, raw responses, captures, screenshots, real MAC/IP/serial/SSID/hostnames, or the owner's network addresses. Fixtures must come from `scripts/sanitize_fixtures.py` and be reviewed.
 - No code from GPL/unlicensed projects, Calix firmware or Calix web bundles. Protocol facts in your own words only.
 - Login safety: never add automatic retries of a rejected login.
-- Tests run on Linux (see docs/development/testing.md). Client tests: `pytest tests/client -p no:pytest_homeassistant`. Integration tests: `pytest tests/integration`. Lint: `ruff check . && ruff format --check .`.
+- Tests run on Linux (see docs/development/testing.md). Client tests: `pytest tests/client tests/test_sanitizer.py -p no:pytest_homeassistant`. Integration tests: `pytest tests/integration`. Lint: `ruff check . && ruff format --check .`.
 - Repository is private until a release-readiness review; publishing requires owner approval.

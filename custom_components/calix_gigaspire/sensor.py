@@ -213,11 +213,20 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     coordinator = entry.runtime_data
-    entities: list[SensorEntity] = [GatewaySensor(coordinator, d) for d in GATEWAY_SENSORS]
-    entities.extend(EthernetPortSensor(coordinator, port.port_id) for port in coordinator.data.ethernet)
-    async_add_entities(entities)
+    async_add_entities(GatewaySensor(coordinator, d) for d in GATEWAY_SENSORS)
 
     known: set[str] = set()
+    known_ports: set[int] = set()
+
+    @callback
+    def add_ports() -> None:
+        new = [p.port_id for p in coordinator.data.ethernet if p.port_id not in known_ports]
+        if new:
+            known_ports.update(new)
+            async_add_entities(EthernetPortSensor(coordinator, port_id) for port_id in new)
+
+    add_ports()
+    entry.async_on_unload(coordinator.async_add_listener(add_ports))
 
     @callback
     def add_satellites() -> None:

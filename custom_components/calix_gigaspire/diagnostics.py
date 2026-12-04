@@ -11,6 +11,7 @@ from homeassistant.core import HomeAssistant
 
 from .const import CONF_FINGERPRINT
 from .coordinator import CalixConfigEntry
+from .pycalix_exos.models import QUALITY_BUCKETS
 
 TO_REDACT = {
     CONF_HOST,
@@ -51,8 +52,22 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: CalixCo
             "mesh": None
             if mesh is None
             else {
-                "nodes": [{**asdict(n), "client_count": len(n.client_macs)} for n in mesh.nodes],
-                "client_quality": mesh.client_quality,
+                "nodes": [
+                    {
+                        "role": n.role,
+                        "model": n.model,
+                        "firmware": n.firmware,
+                        "backhaul": n.backhaul,
+                        "backhaul_band": n.backhaul_band,
+                        "backhaul_rssi_dbm": n.backhaul_rssi_dbm,
+                        "backhaul_up_mbps": n.backhaul_up_mbps,
+                        "backhaul_down_mbps": n.backhaul_down_mbps,
+                        "backhaul_efficiency_percent": n.backhaul_efficiency_percent,
+                        "client_count": len(n.client_macs),
+                    }
+                    for n in mesh.nodes
+                ],
+                "client_quality": {k: mesh.client_quality.get(k) for k in QUALITY_BUCKETS},
             },
             "wifi": [asdict(w) for w in data.wifi],
             "ethernet": [asdict(p) for p in data.ethernet],

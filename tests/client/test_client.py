@@ -180,3 +180,79 @@ def test_normalize_fingerprint():
     assert len(normalize_fingerprint(fp)) == 32
     with pytest.raises(ValueError):
         normalize_fingerprint("abc")
+
+
+# --- review hardening -------------------------------------------------------------
+
+
+async def test_redirect_is_refused_and_not_followed(aiohttp_server, session):
+    hits: list[str] = []
+
+    async def redirect(request: web.Request) -> web.Response:
+        hits.append(request.path)
+        raise web.HTTPTemporaryRedirect("/elsewhere")
+
+    async def elsewhere(request: web.Request) -> web.Response:
+        hits.append(request.path)
+        return web.Response(text="a" * 64)
+
+    app = web.Application()
+    app.router.add_post("/login_nonce.cmd", redirect)
+    app.router.add_post("/elsewhere", elsewhere)
+    server = await aiohttp_server(app)
+    client = CalixClient(session, server.host, "u", "p", scheme="http", port=server.port)
+    with pytest.raises(CalixResponseError):
+        await client.login()
+    assert hits == ["/login_nonce.cmd"]
+
+
+@pytest.mark.parametrize("body", ["null", "[]", "42", '"no"', "not json"])
+async def test_malformed_rejection_is_an_auth_error(aiohttp_server, session, body):
+    async def nonce(request: web.Request) -> web.Response:
+        return web.Response(text="a" * 64)
+
+    async def login(request: web.Request) -> web.Response:
+        return web.Response(status=403, text=body)
+
+    app = web.Application()
+    app.router.add_post("/login_nonce.cmd", nonce)
+    app.router.add_post("/login.cgi", login)
+    server = await aiohttp_server(app)
+    client = CalixClient(session, server.host, "u", "p", scheme="http", port=server.port)
+    with pytest.raises(CalixAuthError):
+        await client.login()
+
+
+async def test_rejected_credentials_are_latched(gateway, session):
+    client = make_client(session, gateway, password="wrong")
+    results = await asyncio.gather(*(client.get_system() for _ in range(5)), return_exceptions=True)
+    assert all(isinstance(r, CalixAuthError) for r in results)
+    assert gateway.failures == 1  # queued reads did not submit the credentials again
+    with pytest.raises(CalixAuthError):
+        await client.get_wan()
+    assert gateway.failures == 1
+
+
+async def test_explicit_login_clears_latch(gateway, session):
+    client = make_client(session, gateway, password="wrong")
+    with pytest.raises(CalixAuthError):
+        await client.get_system()
+    client._password = gateway.password  # credentials fixed on the gateway side
+    await client.login()
+    assert (await client.get_system()).model == "GS5229XG"
+
+
+@pytest.mark.parametrize(
+    ("cmd", "params"),
+    [
+        ("rebootinfo.cgi", {}),
+        ("device_table.cmd", {"action": "set"}),
+        ("wlinfo.cmd", {"action": "set"}),
+        ("test_emesh.cmd", {"action": "remove"}),
+    ],
+)
+async def test_non_read_operations_are_refused(gateway, session, cmd, params):
+    client = make_client(session, gateway)
+    with pytest.raises(ValueError):
+        await client.call(cmd, params)
+    assert gateway.calls == [] and gateway.logins == 0

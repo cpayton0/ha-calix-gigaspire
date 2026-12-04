@@ -38,6 +38,13 @@ NAME_KEYS = {"name", "devicename", "hostname", "host name"}
 SECRET_KEYS = {"ssid", "wlssid", "wlwpapsk", "nonce", "psk", "password", "key"}
 ID_PARAMS = {"fsan", "serial number", "host name", "wan mac address"}
 NET_MASKS = {"255.255.255.0", "255.255.0.0", "255.0.0.0", "0.0.0.0"}
+# Keys dropped entirely (session material, secrets).
+DROP_KEYS = {"authorization", "cookie", "set-cookie", "csrf_token", "token", "sessionkey", "auth"}
+ERROR_BODY_RE = re.compile(r"#ERROR_\d{3}\s*")
+# Post-write validation: what synthetic output may contain.
+ALLOWED_MAC_RE = re.compile(r"02:00:00:00:[0-9a-f]{2}:[0-9a-f]{2}", re.I)
+ALLOWED_IP4_PREFIXES = ("192.168.1.", "203.0.113.", "255.", "0.0.0.0")
+COMPACT_MAC_RE = re.compile(r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{12}(?![0-9A-Fa-f])")
 
 
 class Sanitizer:
@@ -91,7 +98,9 @@ class Sanitizer:
     def walk(self, obj: Any, key: str = "", row_label: str = "") -> Any:
         if isinstance(obj, dict):
             label = str(obj.get("param") or obj.get("para") or "")
-            return {k: self.walk(v, k, label) for k, v in obj.items()}
+            return {
+                self.text(k): self.walk(v, k, label) for k, v in obj.items() if k.lower() not in DROP_KEYS
+            }
         if isinstance(obj, list):
             return [self.walk(v, key) for v in obj]
         if not isinstance(obj, str):
@@ -117,8 +126,31 @@ class Sanitizer:
         return self.text(obj)
 
 
+def validate(body: str) -> list[str]:
+    """Return problems in a finished fixture (fail closed on anything unexpected)."""
+    problems = []
+    for m in MAC_RE.finditer(body):
+        if not ALLOWED_MAC_RE.fullmatch(m.group().replace("-", ":")):
+            problems.append("MAC outside 02:00:00:00:xx:xx")
+    for m in IP4_RE.finditer(body):
+        if not m.group().startswith(ALLOWED_IP4_PREFIXES):
+            problems.append("IPv4 outside documentation ranges")
+    for m in IP6_RE.finditer(body):
+        if not m.group().lower().startswith(("2001:db8:", "fe80::")) and m.group() != "::":
+            problems.append("IPv6 outside 2001:db8::/32")
+    if any(m.group() != "000000000000" for m in COMPACT_MAC_RE.finditer(body)):
+        problems.append("12-hex-digit token (possible MAC or serial)")
+    if re.search(r"CXNK(?!00000000)[0-9A-F]{8}", body):
+        problems.append("Calix FSAN")
+    if re.search(r"(?i)authorization|csrf|set-cookie", body):
+        problems.append("session material")
+    return problems
+
+
 def main() -> int:
-    raw_dir, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
+    raw_dir, final_dir = Path(sys.argv[1]), Path(sys.argv[2])
+    # Write to a staging directory; publish only after every check passes.
+    out_dir = final_dir.with_name(final_dir.name + ".staging")
     out_dir.mkdir(parents=True, exist_ok=True)
     s = Sanitizer()
     written = []
@@ -128,8 +160,15 @@ def main() -> int:
         try:
             data = json.loads(text)
         except ValueError:
+            # Only bare EXOS error codes are accepted as non-JSON fixtures.
+            if not ERROR_BODY_RE.fullmatch(text):
+                print(f"refusing {src.name}: not JSON and not an #ERROR_nnn body", file=sys.stderr)
+                for dest in written:
+                    dest.unlink()
+                out_dir.rmdir()
+                return 1
             dest = out_dir / (src.stem + ".txt")
-            dest.write_text(s.text(text), encoding="utf-8")
+            dest.write_text(text.strip() + "\n", encoding="utf-8")
         else:
             dest.write_text(json.dumps(s.walk(data), indent=2) + "\n", encoding="utf-8")
         written.append(dest)
@@ -140,11 +179,17 @@ def main() -> int:
         for value in s.sensitive:
             if len(value) >= 4 and value not in ("Gateway",) and value in body:
                 leaks.append((dest.name, value[:3] + "..."))
+        leaks.extend((dest.name, problem) for problem in validate(body))
     if leaks:
-        print("LEAK CHECK FAILED:", leaks, file=sys.stderr)
+        print("LEAK CHECK FAILED:", sorted(set(leaks)), file=sys.stderr)
         for dest in written:
             dest.unlink()
+        out_dir.rmdir()
         return 1
+    final_dir.mkdir(parents=True, exist_ok=True)
+    for dest in written:
+        dest.replace(final_dir / dest.name)
+    out_dir.rmdir()
     print(f"wrote {len(written)} fixtures; {len(s.sensitive)} sensitive values replaced; leak check passed")
     return 0
 

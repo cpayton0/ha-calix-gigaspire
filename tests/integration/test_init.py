@@ -136,6 +136,8 @@ async def test_client_trackers_when_enabled(
     trackers = [e for e in er.async_get(hass).entities.values() if e.domain == "device_tracker"]
     assert len(trackers) == 43
     assert all(e.disabled_by is not None for e in trackers)
+    # Unique IDs are scoped to the gateway so two gateways can track the same client.
+    assert all(e.unique_id.startswith(f"{SERIAL}_") for e in trackers)
 
 
 async def test_unload_logs_out(

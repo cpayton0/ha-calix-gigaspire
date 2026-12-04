@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import aiohttp
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
 from .const import CONF_FINGERPRINT
 from .coordinator import CalixConfigEntry, CalixCoordinator
@@ -15,10 +16,20 @@ from .pycalix_exos import CalixClient
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.DEVICE_TRACKER, Platform.SENSOR]
 
 
-def create_client(hass: HomeAssistant, data: dict) -> CalixClient:
+def create_session(hass: HomeAssistant) -> aiohttp.ClientSession:
+    """A dedicated session without a cookie jar.
+
+    The client keeps the gateway's session cookies itself, so they never land in Home
+    Assistant's shared cookie jar. Sessions created during entry setup are closed by Home
+    Assistant when the entry unloads.
+    """
+    return async_create_clientsession(hass, cookie_jar=aiohttp.DummyCookieJar())
+
+
+def create_client(hass: HomeAssistant, data: dict, session: aiohttp.ClientSession) -> CalixClient:
     """Build a client from config entry data."""
     return CalixClient(
-        async_get_clientsession(hass),
+        session,
         data[CONF_HOST],
         data[CONF_USERNAME],
         data[CONF_PASSWORD],
@@ -28,7 +39,7 @@ def create_client(hass: HomeAssistant, data: dict) -> CalixClient:
 
 async def async_setup_entry(hass: HomeAssistant, entry: CalixConfigEntry) -> bool:
     """Set up a gateway from a config entry."""
-    coordinator = CalixCoordinator(hass, entry, create_client(hass, dict(entry.data)))
+    coordinator = CalixCoordinator(hass, entry, create_client(hass, dict(entry.data), create_session(hass)))
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     # Register the gateway first so satellites can link to it with via_device_id.

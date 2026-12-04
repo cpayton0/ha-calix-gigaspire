@@ -31,7 +31,7 @@ jobs:
           cache: pip
       - run: pip install pytest-homeassistant==2026.12.0 pytest-cov
       - name: Client tests (no Home Assistant)
-        run: pytest tests/client -p no:pytest_homeassistant
+        run: pytest tests/client tests/test_sanitizer.py -p no:pytest_homeassistant
       - name: Integration tests
         run: pytest tests/integration --cov --cov-report=term-missing
 

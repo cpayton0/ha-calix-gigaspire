@@ -97,7 +97,8 @@ async def test_duplicate_gateway(
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
-    assert config_entry.data[CONF_HOST] == "192.0.2.50"
+    # No side effects: host and certificate pin only change together via Reconfigure.
+    assert config_entry.data == ENTRY_DATA
 
 
 async def test_reauth(hass: HomeAssistant, mock_client: AsyncMock, config_entry: MockConfigEntry) -> None:
@@ -152,3 +153,18 @@ async def test_options(hass: HomeAssistant, mock_client: AsyncMock, config_entry
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert config_entry.options == {CONF_SCAN_INTERVAL: 120, CONF_TRACK_CLIENTS: True}
+
+
+async def test_password_is_not_echoed_in_form(hass: HomeAssistant, mock_client: AsyncMock) -> None:
+    with patch(
+        "custom_components.calix_gigaspire.config_flow.fetch_certificate_fingerprint",
+        side_effect=CalixConnectionError("down"),
+    ):
+        result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], USER_INPUT)
+    assert result["errors"] == {"base": "cannot_connect"}
+    suggested = {
+        str(key): (key.description or {}).get("suggested_value") for key in result["data_schema"].schema
+    }
+    assert suggested[CONF_USERNAME] == USER_INPUT[CONF_USERNAME]
+    assert suggested[CONF_PASSWORD] is None

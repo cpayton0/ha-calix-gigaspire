@@ -7,6 +7,7 @@ import logging
 from collections.abc import Mapping
 from typing import Any
 
+import aiohttp
 import voluptuous as vol
 from homeassistant.config_entries import (
     ConfigEntry,
@@ -16,7 +17,7 @@ from homeassistant.config_entries import (
 )
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import callback
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.selector import (
     NumberSelector,
     NumberSelectorConfig,
@@ -73,8 +74,11 @@ class CalixConfigFlow(ConfigFlow, domain=DOMAIN):
     # ------------------------------------------------------------------ helpers
     async def _validate(self, data: dict[str, Any]) -> tuple[SystemInfo | None, dict[str, str]]:
         """Log in once and read system info. Returns (system, errors)."""
+        session = async_create_clientsession(
+            self.hass, auto_cleanup=False, cookie_jar=aiohttp.DummyCookieJar()
+        )
         client = CalixClient(
-            async_get_clientsession(self.hass),
+            session,
             data[CONF_HOST],
             data[CONF_USERNAME],
             data[CONF_PASSWORD],
@@ -99,6 +103,7 @@ class CalixConfigFlow(ConfigFlow, domain=DOMAIN):
         finally:
             with contextlib.suppress(CalixError):
                 await client.logout()
+            await session.close()
         if not (system.serial_number or system.fsan):
             return None, {"base": "not_supported"}
         return system, {}
@@ -131,7 +136,7 @@ class CalixConfigFlow(ConfigFlow, domain=DOMAIN):
                         vol.Required(CONF_PASSWORD): PASSWORD_SELECTOR,
                     }
                 ),
-                user_input or {},
+                {k: v for k, v in (user_input or {}).items() if k != CONF_PASSWORD},
             ),
             errors=errors,
         )
@@ -150,7 +155,9 @@ class CalixConfigFlow(ConfigFlow, domain=DOMAIN):
                     return self.async_update_reload_and_abort(
                         self._get_reconfigure_entry(), data_updates=self._data
                     )
-                self._abort_if_unique_id_configured(updates={CONF_HOST: self._data[CONF_HOST]})
+                # No side effects on an existing entry: host and certificate pin change
+                # together only through Reconfigure.
+                self._abort_if_unique_id_configured()
                 return self.async_create_entry(title=f"Calix {system.model or 'gateway'}", data=self._data)
         return self.async_show_form(
             step_id="confirm_certificate",

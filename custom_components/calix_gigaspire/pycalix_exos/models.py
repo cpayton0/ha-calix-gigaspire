@@ -219,6 +219,14 @@ class Client:
         elif isinstance(data, list):
             rows = data
         out: dict[str, Client] = {}
+        # Clients that appear only in the IPv6 table are clients too.
+        v4_macs = {normalize_mac(r.get("macAddress")) for r in rows}
+        if isinstance(data, dict):
+            rows = rows + [
+                {**r, "ipAddress": None}
+                for r in data.get("ipv6") or []
+                if normalize_mac(r.get("macAddress")) not in v4_macs
+            ]
         for r in rows:
             mac = normalize_mac(r.get("macAddress"))
             if not mac:
@@ -318,6 +326,9 @@ class MeshNode:
     client_macs: list[str] = field(default_factory=list)
 
 
+QUALITY_BUCKETS = ("total", "high", "medium", "low", "not_calculated")
+
+
 @dataclass(slots=True)
 class MeshTopology:
     nodes: list[MeshNode]
@@ -380,11 +391,8 @@ class MeshTopology:
         if isinstance(topo, dict):
             walk(topo, None, {})
         stats = data.get("client_statistics") or {}
-        return cls(
-            nodes=nodes,
-            client_quality={k: v for k, v in stats.items() if isinstance(v, int)},
-            client_links=links,
-        )
+        quality = {k: stats[k] for k in QUALITY_BUCKETS if isinstance(stats.get(k), int)}
+        return cls(nodes=nodes, client_quality=quality, client_links=links)
 
 
 @dataclass(slots=True)

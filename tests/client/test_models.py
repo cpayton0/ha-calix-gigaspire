@@ -130,3 +130,24 @@ def test_mesh_light_has_satellite_without_clients():
 
 def test_mesh_unexpected_shape():
     assert MeshTopology.from_api({"topology": None}).nodes == []
+
+
+def test_ipv6_only_clients_are_included():
+    data = {
+        "ipv4": [{"macAddress": "02:00:00:00:00:01", "ipAddress": "192.168.1.2", "isActive": 1}],
+        "ipv6": [
+            {"macAddress": "02:00:00:00:00:01", "ipAddress": "2001:db8::1", "isActive": 1},
+            {"macAddress": "02:00:00:00:00:02", "ipAddress": "2001:db8::2", "isActive": 1},
+        ],
+    }
+    clients = {c.mac: c for c in Client.list_from_api(data)}
+    assert set(clients) == {"02:00:00:00:00:01", "02:00:00:00:00:02"}
+    assert clients["02:00:00:00:00:01"].ip_address == "192.168.1.2"
+    assert clients["02:00:00:00:00:01"].ipv6_address == "2001:db8::1"
+    assert clients["02:00:00:00:00:02"].ip_address is None
+    assert clients["02:00:00:00:00:02"].ipv6_address == "2001:db8::2"
+
+
+def test_client_quality_only_known_buckets():
+    mesh = MeshTopology.from_api({"client_statistics": {"total": 3, "low": 1, "02:00:00:00:00:01": 7}})
+    assert mesh.client_quality == {"total": 3, "low": 1}
