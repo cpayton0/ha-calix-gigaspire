@@ -1,0 +1,431 @@
+{
+  "ipv4": [
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:01",
+      "ipAddress": "192.168.1.4",
+      "interfaceType": "Ethernet",
+      "isActive": 1,
+      "deviceName": "Device 01",
+      "type": "Computer",
+      "configure": {
+        "name": "Device 01",
+        "type": ""
+      }
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:02",
+      "ipAddress": "192.168.1.5",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 02",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:03",
+      "ipAddress": "192.168.1.6",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 03",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:04",
+      "ipAddress": "192.168.1.7",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 04",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:05",
+      "ipAddress": "192.168.1.8",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 05",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:06",
+      "ipAddress": "192.168.1.9",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 06",
+      "type": "Computer",
+      "configure": {
+        "name": "Device 06",
+        "type": ""
+      }
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:07",
+      "ipAddress": "192.168.1.10",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 07",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:08",
+      "ipAddress": "192.168.1.11",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 08",
+      "type": "Computer",
+      "configure": {
+        "name": "Device 08",
+        "type": ""
+      }
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:09",
+      "ipAddress": "192.168.1.12",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 09",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:0a",
+      "ipAddress": "192.168.1.13",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 09",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:0b",
+      "ipAddress": "192.168.1.14",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 10",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:0c",
+      "ipAddress": "192.168.1.15",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 11",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:0d",
+      "ipAddress": "192.168.1.16",
+      "interfaceType": "802.11",
+      "isActive": 0,
+      "deviceName": "Device 12",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:0e",
+      "ipAddress": "192.168.1.17",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 13",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:0f",
+      "ipAddress": "192.168.1.18",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 14",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:10",
+      "ipAddress": "192.168.1.19",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 15",
+      "type": "Computer",
+      "configure": {
+        "name": "Device 15",
+        "type": ""
+      }
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:11",
+      "ipAddress": "192.168.1.20",
+      "interfaceType": "Ethernet",
+      "isActive": 1,
+      "deviceName": "Device 16",
+      "type": "Computer",
+      "configure": {
+        "name": "Device 16",
+        "type": ""
+      }
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:12",
+      "ipAddress": "192.168.1.21",
+      "interfaceType": "802.11",
+      "isActive": 0,
+      "deviceName": "Device 13",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:13",
+      "ipAddress": "192.168.1.22",
+      "interfaceType": "Ethernet",
+      "isActive": 1,
+      "deviceName": "Device 17",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:14",
+      "ipAddress": "192.168.1.23",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 18",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:15",
+      "ipAddress": "192.168.1.24",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 19",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:16",
+      "ipAddress": "192.168.1.25",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 20",
+      "type": "Computer",
+      "configure": {
+        "name": "Device 20",
+        "type": ""
+      }
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:17",
+      "ipAddress": "192.168.1.26",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 21",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:18",
+      "ipAddress": "192.168.1.27",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 22",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:19",
+      "ipAddress": "192.168.1.28",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 22",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:1a",
+      "ipAddress": "192.168.1.29",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 22",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:1b",
+      "ipAddress": "192.168.1.30",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 22",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:1c",
+      "ipAddress": "192.168.1.31",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 23",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:1d",
+      "ipAddress": "192.168.1.32",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 19",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:1e",
+      "ipAddress": "192.168.1.33",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 24",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:1f",
+      "ipAddress": "192.168.1.34",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 24",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:20",
+      "ipAddress": "192.168.1.35",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 24",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:21",
+      "ipAddress": "192.168.1.36",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 09",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:22",
+      "ipAddress": "192.168.1.37",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Satellite 25",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:23",
+      "ipAddress": "192.168.1.38",
+      "interfaceType": "Ethernet",
+      "isActive": 1,
+      "deviceName": "Device 26",
+      "type": "Computer",
+      "configure": {
+        "name": "Device 26",
+        "type": ""
+      }
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:24",
+      "ipAddress": "192.168.1.39",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 27",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:25",
+      "ipAddress": "192.168.1.40",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 28",
+      "type": "Computer",
+      "configure": {
+        "name": "Device 28",
+        "type": ""
+      }
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:26",
+      "ipAddress": "192.168.1.41",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 29",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:27",
+      "ipAddress": "192.168.1.42",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 30",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:28",
+      "ipAddress": "192.168.1.43",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 19",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:29",
+      "ipAddress": "192.168.1.44",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 19",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:2a",
+      "ipAddress": "192.168.1.45",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 19",
+      "type": "Computer"
+    },
+    {
+      "dhcpPool": "lan",
+      "macAddress": "02:00:00:00:00:2b",
+      "ipAddress": "192.168.1.46",
+      "interfaceType": "802.11",
+      "isActive": 1,
+      "deviceName": "Device 31",
+      "type": "Computer",
+      "configure": {
+        "name": "Device 31",
+        "type": ""
+      }
+    }
+  ],
+  "active_count": {
+    "lan": 41
+  },
+  "ipv6": []
+}

@@ -1,0 +1,50 @@
+{
+  "connection": {
+    "wan": {
+      "state": 2,
+      "color": "green"
+    },
+    "ipv4": {
+      "state": 2,
+      "color": "green"
+    },
+    "ipv6": {
+      "state": 3,
+      "color": "gray"
+    }
+  },
+  "gateway": [
+    {
+      "param": "WAN MAC Address",
+      "value": "02:00:00:00:00:2c"
+    },
+    {
+      "param": "Upstream Rate",
+      "value": "2200 Mbps"
+    },
+    {
+      "param": "Downstream Rate",
+      "value": "2200 Mbps"
+    },
+    {
+      "param": "IPv4 IP Address",
+      "value": "203.0.113.3"
+    },
+    {
+      "param": "IPv4 DNS Address #1",
+      "value": "203.0.113.48"
+    },
+    {
+      "param": "IPv4 DNS Address #2",
+      "value": "203.0.113.49"
+    },
+    {
+      "param": "ISP Protocol",
+      "value": "Routed"
+    },
+    {
+      "param": "WiFi Radios",
+      "value": "Radio1_5G ON, Radio2_2.4G ON"
+    }
+  ]
+}

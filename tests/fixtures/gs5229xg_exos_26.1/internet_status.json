@@ -1,0 +1,74 @@
+{
+  "status": [
+    {
+      "param": "IPv4 Connection",
+      "value": "Connected",
+      "color": "green"
+    },
+    {
+      "param": "IPv6 Connection",
+      "value": "Unconfigured",
+      "color": "gray"
+    }
+  ],
+  "settings": [
+    {
+      "param": "IPv4 WAN Protocol",
+      "value": "dhcp"
+    },
+    {
+      "param": "MTU Size",
+      "value": 1500
+    },
+    {
+      "param": "MSS Size",
+      "value": 1460
+    },
+    {
+      "param": "TCP Connection",
+      "value": 829
+    },
+    {
+      "param": "RWIN Size",
+      "value": 180224
+    },
+    {
+      "param": "Packets Sent",
+      "value": 363716783
+    },
+    {
+      "param": "Packets Received",
+      "value": 938899383
+    }
+  ],
+  "ipv4_addressing": [
+    {
+      "param": "Device IPv4 Address",
+      "value": "203.0.113.3"
+    },
+    {
+      "param": "Device IPv4 Subnet Mask",
+      "value": "203.0.113.47"
+    },
+    {
+      "param": "DNS Address #1",
+      "value": "203.0.113.48"
+    },
+    {
+      "param": "DNS Address #2",
+      "value": "203.0.113.49"
+    },
+    {
+      "param": "Remote Gateway Address",
+      "value": "203.0.113.50"
+    },
+    {
+      "param": "Link Uptime",
+      "value": "22D 6H 0M 4S"
+    }
+  ],
+  "ipv6_addressing": [],
+  "_6rd": [],
+  "ds_lite": [],
+  "mapt": []
+}

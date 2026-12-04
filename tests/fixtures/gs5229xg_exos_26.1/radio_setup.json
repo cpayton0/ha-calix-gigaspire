@@ -1,0 +1,40 @@
+[
+  {
+    "is6Supported": "0",
+    "enable": "1",
+    "band": "5G",
+    "802.11ax": "1",
+    "support_160": "0",
+    "160_80+80": "0",
+    "psc_only": "0",
+    "dfs": "1",
+    "support_dfs": "1",
+    "mimo": "0",
+    "support_mimo": "1"
+  },
+  {
+    "is6Supported": "0",
+    "enable": "1",
+    "band": "2.4G",
+    "802.11ax": "1",
+    "psc_only": "0",
+    "dfs": "0",
+    "support_dfs": "0",
+    "mimo": "0",
+    "support_mimo": "1"
+  },
+  {
+    "is6Supported": "0",
+    "enable": "1",
+    "band": "6G",
+    "802.11ax": "1",
+    "160_80+80": "1",
+    "psc_only": "1",
+    "dfs": "0",
+    "support_dfs": "0",
+    "mimo": "0",
+    "support_mimo": "1",
+    "isAfcSupported": 0,
+    "afc_enable": 0
+  }
+]

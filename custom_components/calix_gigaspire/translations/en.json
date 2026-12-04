@@ -1,0 +1,105 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to your Calix gateway",
+        "description": "Enter the address of your Calix GigaSpire gateway and the credentials you use for its local web page.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the gateway, for example the address you open in a browser to manage it."
+        }
+      },
+      "confirm_certificate": {
+        "title": "Trust the gateway certificate",
+        "description": "The gateway at {host} uses a self-signed certificate. Its SHA-256 fingerprint is:\n\n`{fingerprint}`\n\nIf this matches the certificate your browser shows for the gateway, submit to trust it. Home Assistant will refuse to connect if the certificate changes later."
+      },
+      "reauth_confirm": {
+        "title": "Re-enter gateway credentials",
+        "description": "The gateway at {host} rejected the stored credentials. The gateway locks logins after a few failures, so check them before submitting.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Change gateway address",
+        "description": "Enter the new address. You will be asked to trust the certificate again.",
+        "data": {
+          "host": "Host"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the gateway over HTTPS.",
+      "invalid_auth": "The gateway rejected the username or password.",
+      "locked_out": "The gateway has temporarily blocked logins after too many failures. Wait a few minutes and try again.",
+      "certificate_changed": "The gateway certificate changed while setting up. Start again.",
+      "not_supported": "This device does not look like a supported Calix EXOS gateway.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This gateway is already configured.",
+      "reauth_successful": "Credentials updated.",
+      "reconfigure_successful": "Gateway address updated.",
+      "wrong_device": "That address belongs to a different gateway."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Polling interval",
+          "track_clients": "Track connected clients"
+        },
+        "data_description": {
+          "scan_interval": "How often to poll the gateway. Lower values add load to the gateway.",
+          "track_clients": "Create a presence tracker for every client the gateway reports. Trackers start disabled; enable the ones you need."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "wan_connected": { "name": "WAN" },
+      "ipv4_connected": { "name": "IPv4" },
+      "ipv6_connected": { "name": "IPv6" },
+      "satellite_online": { "name": "Online" }
+    },
+    "sensor": {
+      "last_boot": { "name": "Last boot" },
+      "cpu_usage": { "name": "CPU usage" },
+      "memory_usage": { "name": "Memory usage" },
+      "storage_available": { "name": "Storage available" },
+      "connected_clients": { "name": "Connected clients" },
+      "wan_connected_since": { "name": "WAN connected since" },
+      "wan_ipv4_address": { "name": "WAN IPv4 address" },
+      "wan_downstream_rate": { "name": "WAN downstream link rate" },
+      "wan_upstream_rate": { "name": "WAN upstream link rate" },
+      "wan_packets_sent": { "name": "WAN packets sent" },
+      "wan_packets_received": { "name": "WAN packets received" },
+      "tcp_connections": { "name": "TCP connections" },
+      "clients_poor_link": { "name": "Clients with poor link" },
+      "ethernet_port_speed": { "name": "Ethernet port {port} speed" },
+      "backhaul_rssi": { "name": "Backhaul signal" },
+      "backhaul_efficiency": { "name": "Backhaul efficiency" },
+      "backhaul_downstream_rate": { "name": "Backhaul downstream rate" },
+      "backhaul_upstream_rate": { "name": "Backhaul upstream rate" },
+      "backhaul_type": {
+        "name": "Backhaul",
+        "state": { "wifi": "Wi-Fi", "ethernet": "Ethernet" }
+      }
+    }
+  },
+  "exceptions": {
+    "certificate_mismatch": {
+      "message": "The gateway certificate no longer matches the trusted fingerprint. Reconfigure the integration to trust the new certificate."
+    },
+    "update_failed": {
+      "message": "Could not read data from the gateway ({error})."
+    }
+  }
+}

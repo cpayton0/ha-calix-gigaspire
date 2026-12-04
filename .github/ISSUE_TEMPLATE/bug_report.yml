@@ -1,0 +1,26 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste passwords, cookies, serial numbers, MAC/IP addresses or SSIDs. Attach the integration's diagnostics download instead (it is redacted).
+  - type: input
+    id: model
+    attributes: { label: Gateway model, placeholder: GS5229XG }
+    validations: { required: true }
+  - type: input
+    id: firmware
+    attributes: { label: EXOS version, placeholder: "26.1.0" }
+    validations: { required: true }
+  - type: input
+    id: ha
+    attributes: { label: Home Assistant version }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes: { label: Relevant log lines (redacted), render: text }

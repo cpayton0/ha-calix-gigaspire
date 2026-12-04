@@ -1,0 +1,31 @@
+{
+  "eth ports": 5,
+  "feth ports": 0,
+  "geth ports": 4,
+  "pots ports": 0,
+  "rf ports": 1,
+  "usb ports": 1,
+  "wl ports": 2,
+  "2.4wl ports": 1,
+  "5wl ports": 1,
+  "6wl ports": 0,
+  "5wl type": "qualcom",
+  "ups support": 0,
+  "gw support": 1,
+  "poe support": 0,
+  "wifi7 support": 0,
+  "radioinfo": [
+    {
+      "radioid": 1,
+      "band": "5"
+    },
+    {
+      "radioid": 2,
+      "band": "2.4"
+    },
+    {
+      "radioid": 3,
+      "band": "6"
+    }
+  ]
+}

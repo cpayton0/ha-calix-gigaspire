@@ -1,0 +1,9 @@
+{
+  "sysInfo.DeviceType": "controller",
+  "sysInfo.modelNumber": "GS5229XG",
+  "sysInfo.wan_type": "gpon",
+  "sysInfo.mode": "res",
+  "connectionInfo": "||||||||||||||||||||",
+  "hsiIps": "203.0.113.3|",
+  "sysInfo.mgmtprotocol": "OMCI"
+}

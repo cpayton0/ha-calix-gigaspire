@@ -1,0 +1,132 @@
+{
+  "connection": {
+    "wan": {
+      "state": 2,
+      "color": "green"
+    },
+    "ipv4": {
+      "state": 2,
+      "color": "green"
+    },
+    "ipv6": {
+      "state": 3,
+      "color": "gray"
+    }
+  },
+  "topology": {
+    "data": {
+      "type": "controller",
+      "name": "Gateway",
+      "hover": [
+        {
+          "para": "Name",
+          "val": "Gateway"
+        },
+        {
+          "para": "MAC",
+          "val": "02:00:00:00:00:2d"
+        },
+        {
+          "para": "Model Number",
+          "val": "GS5229XG"
+        },
+        {
+          "para": "EXOS Version",
+          "val": "26.1.0"
+        }
+      ]
+    },
+    "child": [
+      {
+        "data": {
+          "type": "wifi",
+          "usage": "backhaul",
+          "ssid": "ExampleNet",
+          "hover": [
+            {
+              "para": "SSID",
+              "val": "ExampleNet"
+            },
+            {
+              "para": "MAC",
+              "val": "02:00:00:00:00:2f"
+            },
+            {
+              "para": "Frequency",
+              "val": "5G"
+            },
+            {
+              "para": "Bandwidth",
+              "val": "80MHz"
+            },
+            {
+              "para": "Channel",
+              "val": "136"
+            }
+          ]
+        },
+        "child": [
+          {
+            "data": {
+              "name": "Satellite 25",
+              "type": "satellite",
+              "sat-pos": "11",
+              "multi-hop": "0",
+              "sat-hint": "This satellite has a good connection to the gateway. It may be possible to improve speeds by moving the satellite closer to the gateway (while ensuring the satellite is still close to the areas in which coverage is needed). NOTE: Updated measurements could take several minutes after changes are made.",
+              "sat-note": "",
+              "ip": "192.168.1.37",
+              "hover_top": [
+                {
+                  "para": "Backhaul Efficiency",
+                  "val": "50%"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Satellite 25"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:22"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.37"
+                },
+                {
+                  "para": "Model Number",
+                  "val": "GM1028"
+                },
+                {
+                  "para": "EXOS Version",
+                  "val": "26.1.0"
+                },
+                {
+                  "para": "Backhaul Upstream Rate",
+                  "val": "1201M"
+                },
+                {
+                  "para": "Backhaul Downstream Rate",
+                  "val": "600M"
+                },
+                {
+                  "para": "Backhaul RSSI",
+                  "val": "-46dBm"
+                }
+              ]
+            },
+            "child": []
+          }
+        ]
+      }
+    ]
+  },
+  "client_statistics": {
+    "total": 41,
+    "high": 36,
+    "medium": 4,
+    "low": 1,
+    "not_calculated": 0
+  }
+}

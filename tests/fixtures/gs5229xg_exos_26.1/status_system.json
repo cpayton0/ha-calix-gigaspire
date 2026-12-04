@@ -1,0 +1,81 @@
+{
+  "system_info": [
+    {
+      "param": "Current Local Time",
+      "value": "Fri Dec  4 02:02:26 2026"
+    },
+    {
+      "param": "Model Number",
+      "value": "GS5229XG"
+    },
+    {
+      "param": "FSAN",
+      "value": "CXNK00000000"
+    },
+    {
+      "param": "Serial Number",
+      "value": "000000000000"
+    },
+    {
+      "param": "Host Name",
+      "value": "Gateway"
+    },
+    {
+      "param": "Device Uptime",
+      "value": "22D 6H 3M 27S"
+    },
+    {
+      "param": "EXOS Version",
+      "value": "26.1.0"
+    },
+    {
+      "param": "Operational Mode",
+      "value": "RG"
+    },
+    {
+      "param": "Operational Role",
+      "value": "Controller"
+    }
+  ],
+  "cpu_info": [
+    {
+      "name": "avg",
+      "CPU Used": "8.43%",
+      "CPU Idle": "91.57%"
+    },
+    {
+      "name": "cpu0",
+      "CPU Used": "12.31%",
+      "CPU Idle": "87.69%"
+    },
+    {
+      "name": "cpu1",
+      "CPU Used": "10.71%",
+      "CPU Idle": "89.29%"
+    },
+    {
+      "name": "cpu2",
+      "CPU Used": "5.70%",
+      "CPU Idle": "94.30%"
+    },
+    {
+      "name": "cpu3",
+      "CPU Used": "4.95%",
+      "CPU Idle": "95.05%"
+    }
+  ],
+  "mem_info": {
+    "Total": "886752",
+    "Used": "855116",
+    "Free": "31636",
+    "Shared": "21820",
+    "Buffers": "99252",
+    "Cached": "146868"
+  },
+  "space_info": {
+    "Size": "2644892",
+    "Available": "2421100",
+    "Used": "69312",
+    "Used Ratio": "3%"
+  }
+}

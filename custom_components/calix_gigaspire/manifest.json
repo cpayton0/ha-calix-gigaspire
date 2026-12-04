@@ -1,0 +1,13 @@
+{
+  "domain": "calix_gigaspire",
+  "name": "Calix GigaSpire",
+  "codeowners": ["@cpayton0"],
+  "config_flow": true,
+  "documentation": "https://github.com/cpayton0/ha-calix-gigaspire",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/cpayton0/ha-calix-gigaspire/issues",
+  "loggers": ["custom_components.calix_gigaspire.pycalix_exos"],
+  "requirements": [],
+  "version": "0.1.0"
+}

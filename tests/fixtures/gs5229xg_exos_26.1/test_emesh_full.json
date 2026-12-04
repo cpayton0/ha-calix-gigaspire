@@ -1,0 +1,2682 @@
+{
+  "connection": {
+    "wan": {
+      "state": 2,
+      "color": "green"
+    },
+    "ipv4": {
+      "state": 2,
+      "color": "green"
+    },
+    "ipv6": {
+      "state": 3,
+      "color": "gray"
+    }
+  },
+  "topology": {
+    "data": {
+      "type": "controller",
+      "name": "Gateway",
+      "hover": [
+        {
+          "para": "Name",
+          "val": "Gateway"
+        },
+        {
+          "para": "MAC",
+          "val": "02:00:00:00:00:2d"
+        },
+        {
+          "para": "Model Number",
+          "val": "GS5229XG"
+        },
+        {
+          "para": "EXOS Version",
+          "val": "26.1.0"
+        }
+      ]
+    },
+    "child": [
+      {
+        "data": {
+          "type": "ethernet",
+          "name": "Ethernet-Port",
+          "hover": [
+            {
+              "para": "Name",
+              "val": "Ethernet-Port"
+            },
+            {
+              "para": "MAC",
+              "val": "02:00:00:00:00:2d"
+            }
+          ]
+        },
+        "child": [
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 17",
+              "icon": "Computer",
+              "rating": "",
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 17"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:13"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.22"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "type": "ethernet",
+          "name": "Ethernet-Port",
+          "hover": [
+            {
+              "para": "Name",
+              "val": "Ethernet-Port"
+            },
+            {
+              "para": "MAC",
+              "val": "02:00:00:00:00:2e"
+            }
+          ]
+        },
+        "child": [
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 16",
+              "icon": "Computer",
+              "rating": "",
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 16"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:11"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.20"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 01",
+              "icon": "Computer",
+              "rating": "",
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 01"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:01"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.4"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "type": "wifi",
+          "usage": "backhaul",
+          "ssid": "ExampleNet",
+          "hover": [
+            {
+              "para": "SSID",
+              "val": "ExampleNet"
+            },
+            {
+              "para": "MAC",
+              "val": "02:00:00:00:00:2f"
+            },
+            {
+              "para": "Frequency",
+              "val": "5G"
+            },
+            {
+              "para": "Bandwidth",
+              "val": "80MHz"
+            },
+            {
+              "para": "Channel",
+              "val": "136"
+            }
+          ]
+        },
+        "child": [
+          {
+            "data": {
+              "name": "Satellite 25",
+              "type": "satellite",
+              "sat-pos": "11",
+              "multi-hop": "0",
+              "sat-hint": "This satellite has a good connection to the gateway. It may be possible to improve speeds by moving the satellite closer to the gateway (while ensuring the satellite is still close to the areas in which coverage is needed). NOTE: Updated measurements could take several minutes after changes are made.",
+              "sat-note": "",
+              "hover_top": [
+                {
+                  "para": "Backhaul Efficiency",
+                  "val": "50%"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Satellite 25"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:22"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.37"
+                },
+                {
+                  "para": "Model Number",
+                  "val": "GM1028"
+                },
+                {
+                  "para": "EXOS Version",
+                  "val": "26.1.0"
+                },
+                {
+                  "para": "Backhaul Upstream Rate",
+                  "val": "1201M"
+                },
+                {
+                  "para": "Backhaul Downstream Rate",
+                  "val": "600M"
+                },
+                {
+                  "para": "Backhaul RSSI",
+                  "val": "-46dBm"
+                }
+              ]
+            },
+            "child": [
+              {
+                "data": {
+                  "type": "ethernet",
+                  "name": "Ethernet-Port",
+                  "hover": [
+                    {
+                      "para": "Name",
+                      "val": "Ethernet-Port"
+                    },
+                    {
+                      "para": "MAC",
+                      "val": "02:00:00:00:00:22"
+                    }
+                  ]
+                },
+                "child": [
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 26",
+                      "icon": "Computer",
+                      "rating": "",
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 26"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:23"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.38"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "data": {
+                  "type": "wifi",
+                  "usage": "primary",
+                  "ssid": "ExampleNet",
+                  "hover": [
+                    {
+                      "para": "SSID",
+                      "val": "ExampleNet"
+                    },
+                    {
+                      "para": "MAC",
+                      "val": "02:00:00:00:00:30"
+                    },
+                    {
+                      "para": "Frequency",
+                      "val": "2.4G"
+                    },
+                    {
+                      "para": "Bandwidth",
+                      "val": "20MHz"
+                    },
+                    {
+                      "para": "Channel",
+                      "val": "6"
+                    }
+                  ]
+                },
+                "child": [
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 28",
+                      "icon": "Computer",
+                      "rating": "Fair",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "16% (Fair)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "11M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 28"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:25"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.40"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-65dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 09",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "100% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "72M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 09"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:21"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.36"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "72M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-63dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 23",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "98% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "71M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 23"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:1c"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.31"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "58M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-51dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 22",
+                      "icon": "Computer",
+                      "rating": "Fair",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "16% (Fair)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "8M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 22"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:1b"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.30"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "18M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-79dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 22",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "80% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "58M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 22"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:1a"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.29"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "58M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-58dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 22",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "57% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "41M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 22"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:18"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.27"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "57M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-39dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 20",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "94% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "68M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 20"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:16"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.25"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-40dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 15",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "90% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "64M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 15"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:10"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.19"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "58M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-57dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 09",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "100% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "72M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 09"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:0a"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.13"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "72M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-34dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 09",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "100% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "72M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 09"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:09"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.12"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "26M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-64dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 07",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "100% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "72M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 07"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:07"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.10"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "52M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "72M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-71dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 06",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "100% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "72M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 06"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:06"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.9"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "1M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-36dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 32",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "100% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "72M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 32"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:31"
+                        },
+                        {
+                          "para": "IP",
+                          "val": ""
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "65M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "72M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-42dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "data": {
+                  "type": "wifi",
+                  "usage": "primary",
+                  "ssid": "ExampleNet",
+                  "hover": [
+                    {
+                      "para": "SSID",
+                      "val": "ExampleNet"
+                    },
+                    {
+                      "para": "MAC",
+                      "val": "02:00:00:00:00:32"
+                    },
+                    {
+                      "para": "Frequency",
+                      "val": "5G"
+                    },
+                    {
+                      "para": "Bandwidth",
+                      "val": "80MHz"
+                    },
+                    {
+                      "para": "Channel",
+                      "val": "136"
+                    }
+                  ]
+                },
+                "child": [
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 24",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "89% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "64M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 24"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:20"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.35"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-63dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 24",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "89% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "64M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 24"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:1f"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.34"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-71dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 24",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "89% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "64M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 24"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:1e"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.33"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-67dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 19",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "58% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "251M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 19"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:1d"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.32"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "433M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "433M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-47dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 19",
+                      "icon": "Computer",
+                      "rating": "Fair",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "22% (Fair)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "97M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 19"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:15"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.24"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "117M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "120M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-77dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 18",
+                      "icon": "Computer",
+                      "rating": "Fair",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "15% (Fair)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "186M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 18"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:14"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.23"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-68dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 13",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "80% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "115M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 13"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:0e"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.17"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "86M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-66dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 10",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "89% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "64M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 10"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:0b"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.14"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "6M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-50dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "data": {
+                      "type": "host",
+                      "name": "Device 02",
+                      "icon": "Computer",
+                      "rating": "Good",
+                      "hover_top": [
+                        {
+                          "para": "End-to-End Efficiency",
+                          "val": "60% (Good)"
+                        },
+                        {
+                          "para": "End-to-End Rate",
+                          "val": "240M"
+                        }
+                      ],
+                      "hover": [
+                        {
+                          "para": "Name",
+                          "val": "Device 02"
+                        },
+                        {
+                          "para": "MAC",
+                          "val": "02:00:00:00:00:02"
+                        },
+                        {
+                          "para": "IP",
+                          "val": "192.168.1.5"
+                        },
+                        {
+                          "para": "Client Local US Rate",
+                          "val": "200M"
+                        },
+                        {
+                          "para": "Client Local DS Rate",
+                          "val": "400M"
+                        },
+                        {
+                          "para": "Client Local RSSI",
+                          "val": "-57dBm"
+                        },
+                        {
+                          "para": "Type",
+                          "val": ""
+                        },
+                        {
+                          "para": "Model",
+                          "val": ""
+                        },
+                        {
+                          "para": "Vendor",
+                          "val": ""
+                        },
+                        {
+                          "para": "OS",
+                          "val": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "data": {
+          "type": "wifi",
+          "usage": "primary",
+          "ssid": "ExampleNet",
+          "hover": [
+            {
+              "para": "SSID",
+              "val": "ExampleNet"
+            },
+            {
+              "para": "MAC",
+              "val": "02:00:00:00:00:33"
+            },
+            {
+              "para": "Frequency",
+              "val": "2.4G"
+            },
+            {
+              "para": "Bandwidth",
+              "val": "20MHz"
+            },
+            {
+              "para": "Channel",
+              "val": "6"
+            }
+          ]
+        },
+        "child": [
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 30",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "100% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "72M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 30"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:27"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.42"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "1M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "1M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-42dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 29",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "90% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "64M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 29"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:26"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.41"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "72M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "1M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-50dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 27",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "98% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "70M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 27"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:24"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.39"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "72M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "72M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-56dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 22",
+              "icon": "Computer",
+              "rating": "Poor",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "1% (Poor)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "1M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 22"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:19"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.28"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "1M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "1M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-75dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 21",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "100% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "72M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 21"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:17"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.26"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "1M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "1M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-44dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 08",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "99% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "71M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 08"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:08"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.11"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "54M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "1M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-58dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 04",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "62% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "120M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 04"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:04"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.7"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "1M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "1M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-67dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "type": "wifi",
+          "usage": "primary",
+          "ssid": "ExampleNet",
+          "hover": [
+            {
+              "para": "SSID",
+              "val": "ExampleNet"
+            },
+            {
+              "para": "MAC",
+              "val": "02:00:00:00:00:34"
+            },
+            {
+              "para": "Frequency",
+              "val": "5G"
+            },
+            {
+              "para": "Bandwidth",
+              "val": "80MHz"
+            },
+            {
+              "para": "Channel",
+              "val": "136"
+            }
+          ]
+        },
+        "child": [
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 31",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "100% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "1200M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 31"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:2b"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.46"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "1201M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "1201M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-51dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 19",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "100% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "433M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 19"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:2a"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.45"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "433M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "433M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-57dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 19",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "100% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "433M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 19"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:29"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.44"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "433M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "433M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-48dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 19",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "99% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "432M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 19"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:28"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.43"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "234M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "433M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-71dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 14",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "98% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "856M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 14"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:0f"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.18"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "585M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "866M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-60dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 33",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "99% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "1197M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 33"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:0c"
+                },
+                {
+                  "para": "IP",
+                  "val": ""
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "1201M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "1201M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-38dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 05",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "100% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "433M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 05"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:05"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.8"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "292M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "433M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-65dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "type": "host",
+              "name": "Device 03",
+              "icon": "Computer",
+              "rating": "Good",
+              "hover_top": [
+                {
+                  "para": "End-to-End Efficiency",
+                  "val": "99% (Good)"
+                },
+                {
+                  "para": "End-to-End Rate",
+                  "val": "432M"
+                }
+              ],
+              "hover": [
+                {
+                  "para": "Name",
+                  "val": "Device 03"
+                },
+                {
+                  "para": "MAC",
+                  "val": "02:00:00:00:00:03"
+                },
+                {
+                  "para": "IP",
+                  "val": "192.168.1.6"
+                },
+                {
+                  "para": "Client Local US Rate",
+                  "val": "433M"
+                },
+                {
+                  "para": "Client Local DS Rate",
+                  "val": "433M"
+                },
+                {
+                  "para": "Client Local RSSI",
+                  "val": "-45dBm"
+                },
+                {
+                  "para": "Type",
+                  "val": ""
+                },
+                {
+                  "para": "Model",
+                  "val": ""
+                },
+                {
+                  "para": "Vendor",
+                  "val": ""
+                },
+                {
+                  "para": "OS",
+                  "val": ""
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "client_statistics": {
+    "total": 41,
+    "high": 36,
+    "medium": 4,
+    "low": 1,
+    "not_calculated": 0
+  }
+}

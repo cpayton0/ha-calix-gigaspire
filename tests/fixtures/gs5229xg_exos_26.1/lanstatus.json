@@ -1,0 +1,47 @@
+[
+  {
+    "type": "Ethernet",
+    "rate": "1000M",
+    "port_id": 1,
+    "packetsSent_ipv4": 1500235050,
+    "packetRecv_ipv4": 923458053,
+    "packetsSent_ipv6": 0,
+    "packetRecv_ipv6": 0
+  },
+  {
+    "type": "Ethernet",
+    "rate": "Disconnected",
+    "port_id": 2,
+    "packetsSent_ipv4": 0,
+    "packetRecv_ipv4": 0,
+    "packetsSent_ipv6": 0,
+    "packetRecv_ipv6": 0
+  },
+  {
+    "type": "Ethernet",
+    "rate": "Disconnected",
+    "port_id": 3,
+    "packetsSent_ipv4": 135501878,
+    "packetRecv_ipv4": 25400898,
+    "packetsSent_ipv6": 0,
+    "packetRecv_ipv6": 0
+  },
+  {
+    "type": "Ethernet",
+    "rate": "1000M",
+    "port_id": 4,
+    "packetsSent_ipv4": 230602900,
+    "packetRecv_ipv4": 166389676,
+    "packetsSent_ipv6": 0,
+    "packetRecv_ipv6": 0
+  },
+  {
+    "type": "Ethernet",
+    "rate": "100M",
+    "port_id": 5,
+    "packetsSent_ipv4": 18321940,
+    "packetRecv_ipv4": 1,
+    "packetsSent_ipv6": 0,
+    "packetRecv_ipv6": 0
+  }
+]

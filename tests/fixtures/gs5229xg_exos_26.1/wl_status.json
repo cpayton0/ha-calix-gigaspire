@@ -1,0 +1,40 @@
+[
+  {
+    "radioid": 1,
+    "ifaceid": 1,
+    "ssid": "ExampleNet",
+    "broadcast": 0,
+    "radio": 1,
+    "state": 1,
+    "mode": "11ax",
+    "frequency": "5GHz",
+    "channelMode": 1,
+    "channel": 136,
+    "secured": 1,
+    "secureType": "psk-mixed+aes",
+    "MACAuthFilter": "disable",
+    "wps": 1,
+    "wpsType": "PushButton",
+    "wirelessPacketsSent": 631347938,
+    "wirelessPacketsReceived": 244701257
+  },
+  {
+    "radioid": 2,
+    "ifaceid": 1,
+    "ssid": "ExampleNet",
+    "broadcast": 0,
+    "radio": 1,
+    "state": 1,
+    "mode": "11ax",
+    "frequency": "2.4GHz",
+    "channelMode": 1,
+    "channel": 6,
+    "secured": 1,
+    "secureType": "psk-mixed+aes",
+    "MACAuthFilter": "disable",
+    "wps": 1,
+    "wpsType": "PushButton",
+    "wirelessPacketsSent": 534931844,
+    "wirelessPacketsReceived": 834594062
+  }
+]
