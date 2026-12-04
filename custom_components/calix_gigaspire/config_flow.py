@@ -6,6 +6,7 @@ import contextlib
 import logging
 from collections.abc import Mapping
 from typing import Any
+from urllib.parse import urlsplit
 
 import aiohttp
 import voluptuous as vol
@@ -52,6 +53,20 @@ from .pycalix_exos.models import SystemInfo
 _LOGGER = logging.getLogger(__name__)
 
 PASSWORD_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
+
+
+def normalize_host(value: str) -> str:
+    """Accept a bare host or a pasted URL such as ``https://192.0.2.1/#/html/status``.
+
+    Returns just the hostname or IP address (the integration always uses HTTPS on 443).
+    """
+    value = value.strip()
+    if "://" not in value:
+        value = "//" + value
+    parsed = urlsplit(value)
+    host = parsed.hostname or ""
+    # urlsplit lowercases hostnames; keep IPv6 literals without brackets.
+    return host.strip("[]")
 
 
 def _format_fingerprint(fp: str) -> str:
@@ -118,10 +133,12 @@ class CalixConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
-            host = user_input[CONF_HOST].strip()
+            host = normalize_host(user_input[CONF_HOST])
             self._async_abort_entries_match({CONF_HOST: host})
-            fingerprint = await self._fetch_fingerprint(host)
-            if fingerprint is None:
+            fingerprint = await self._fetch_fingerprint(host) if host else None
+            if not host:
+                errors["base"] = "invalid_host"
+            elif fingerprint is None:
                 errors["base"] = "cannot_connect"
             else:
                 self._data = {**user_input, CONF_HOST: host, CONF_FINGERPRINT: fingerprint}
@@ -204,9 +221,11 @@ class CalixConfigFlow(ConfigFlow, domain=DOMAIN):
         entry = self._get_reconfigure_entry()
         errors: dict[str, str] = {}
         if user_input is not None:
-            host = user_input[CONF_HOST].strip()
-            fingerprint = await self._fetch_fingerprint(host)
-            if fingerprint is None:
+            host = normalize_host(user_input[CONF_HOST])
+            fingerprint = await self._fetch_fingerprint(host) if host else None
+            if not host:
+                errors["base"] = "invalid_host"
+            elif fingerprint is None:
                 errors["base"] = "cannot_connect"
             else:
                 self._data = {**entry.data, CONF_HOST: host, CONF_FINGERPRINT: fingerprint}

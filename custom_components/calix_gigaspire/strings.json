@@ -10,7 +10,7 @@
           "password": "Password"
         },
         "data_description": {
-          "host": "IP address or hostname of the gateway, for example the address you open in a browser to manage it."
+          "host": "IP address or hostname of the gateway, for example 192.168.1.1. A pasted web address such as https://192.168.1.1 also works."
         }
       },
       "confirm_certificate": {
@@ -35,6 +35,7 @@
     },
     "error": {
       "cannot_connect": "Cannot connect to the gateway over HTTPS.",
+      "invalid_host": "Enter the gateway's IP address or hostname.",
       "invalid_auth": "The gateway rejected the username or password.",
       "locked_out": "The gateway has temporarily blocked logins after too many failures. Wait a few minutes and try again.",
       "certificate_changed": "The gateway certificate changed while setting up. Start again.",

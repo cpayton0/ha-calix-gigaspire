@@ -168,3 +168,34 @@ async def test_password_is_not_echoed_in_form(hass: HomeAssistant, mock_client: 
     }
     assert suggested[CONF_USERNAME] == USER_INPUT[CONF_USERNAME]
     assert suggested[CONF_PASSWORD] is None
+
+
+@pytest.mark.parametrize(
+    ("entered", "expected"),
+    [
+        ("192.0.2.1", "192.0.2.1"),
+        (" http://192.0.2.1 ", "192.0.2.1"),
+        ("https://192.0.2.1/#/html/utilities/utilities/wizard", "192.0.2.1"),
+        ("https://gateway.local:443/", "gateway.local"),
+        ("https://[2001:db8::1]/", "2001:db8::1"),
+    ],
+)
+async def test_pasted_url_is_normalized(
+    hass: HomeAssistant, mock_client: AsyncMock, entered: str, expected: str
+) -> None:
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**USER_INPUT, CONF_HOST: entered}
+    )
+    assert result["step_id"] == "confirm_certificate"
+    assert result["description_placeholders"]["host"] == expected
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    assert result["data"][CONF_HOST] == expected
+
+
+async def test_empty_host_after_normalizing(hass: HomeAssistant, mock_client: AsyncMock) -> None:
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**USER_INPUT, CONF_HOST: "https://"}
+    )
+    assert result["errors"] == {"base": "invalid_host"}
